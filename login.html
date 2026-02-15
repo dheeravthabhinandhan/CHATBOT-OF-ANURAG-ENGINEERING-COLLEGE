@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ANRK Login</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.login-box {
+    width: 350px;
+    padding: 30px;
+    background: white;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    border-radius: 8px;
+    text-align: center;
+}
+
+.login-box input {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid gray;
+    font-size: 16px;
+    border-radius: 5px;
+}
+
+#loginBtn {
+    width: 100%;
+    padding: 10px;
+    background: #0e49d1;
+    color: white;
+    font-size: 18px;
+    border: none;
+    border-radius: 5px;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+.links {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 5px;
+    font-size: 14px;
+}
+
+#error {
+    color: rgb(33, 31, 31);
+    margin-top: 8px;
+    font-size: 14px;
+}
+
+.signup {
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+.signup a {
+    color: #0e49d1;
+    text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-box">
+
+    <p class="Register">Don't have an account? <a href="register.html">Register</a></p>
+
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR49iRgX00aBrSQREmlHh97fSiJEp4e4iHX8RV7JJXjbHbg_VSpIvpE7CUTjiy8592gU0c&usqp=CAU"
+         width="80" alt="logo">
+
+    <h2>ANRK Login</h2>
+    <p>Use college domain email</p>
+
+    <input type="text" id="email" placeholder="Enter username or college email">
+    <input type="password" id="password" placeholder="Enter password (8 digits)">
+
+<label style="font-size:14px;">
+    
+</label>
+
+    
+
+    <button id="loginBtn" onclick="validateLogin()">Sign In</button>
+
+    <p id="error"></p>
+</div>
+
+<script>
+function validateLogin() {
+    let email = document.getElementById("email").value.trim();
+    let pwd = document.getElementById("password").value.trim();
+    let err = document.getElementById("error");
+
+    if (!email.endsWith("@anurag.ac.in")) {
+        err.textContent = "Email must end with @anurag.ac.in";
+        return;
+    }
+
+    if (!/^[0-9]{8}$/.test(pwd)) {
+        err.textContent = "Password must be 8 digits only";
+        return;
+    }
+
+    window.location.href = "index.html"; // ✅ Redirect to chatbot on success
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ANRK Sign Up</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: url("https://anurag.ac.in/wp-content/uploads/2024/06/About-us-top.jpg");
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.signup-box {
+    width: 350px;
+    padding: 30px;
+    background: white;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    border-radius: 8px;
+    text-align: center;
+}
+
+.signup-box input {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border: 1px solid gray;
+    font-size: 16px;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+/* PASSWORD ALIGN FIX */
+.password-wrapper {
+    position: relative;
+    width: 100%;
+    margin: 8px 0;
+}
+
+.password-wrapper input {
+    width: 100%;
+    padding: 10px 45px 10px 10px;
+    border: 1px solid gray;
+    font-size: 16px;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+.toggle-eye {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    font-size: 18px;
+}
+
+#signupBtn {
+    width: 100%;
+    padding: 10px;
+    background: #0e49d1;
+    color: white;
+    font-size: 18px;
+    border: none;
+    border-radius: 5px;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+#signupBtn:hover {
+    background: #093aa6;
+}
+
+#error {
+    color: red;
+    margin-top: 10px;
+    font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="signup-box">
+
+    <img src="https://anurag.ac.in/wp-content/uploads/2024/11/ANRK-Logo.png" width="80">
+    <h2>Register</h2>
+
+    <input type="text" id="fname" placeholder="First Name">
+    <input type="text" id="lname" placeholder="Last Name">
+    <input type="date" id="dob">
+    <input type="text" id="emailPhone" placeholder="Email ID (@anurag.ac.in)">
+    
+    <!-- UPDATED PASSWORD FIELD -->
+    <div class="password-wrapper">
+        <input type="password" id="password" placeholder="Create Strong Password">
+        <span class="toggle-eye" onclick="togglePassword()">👁</span>
+    </div>
+
+    <button id="signupBtn" onclick="register()">Register</button>
+
+    <p id="error"></p>
+
+    <p>Already have an account? <a href="login.html">Login</a></p>
+
+</div>
+
+<script>
+function togglePassword() {
+    var passwordInput = document.getElementById("password");
+    var toggleIcon = document.querySelector(".toggle-eye");
+    
+    if (passwordInput.type === "password") {
+        passwordInput.type = "text";
+        toggleIcon.textContent = "🙈";
+    } else {
+        passwordInput.type = "password";
+        toggleIcon.textContent = "👁";
+    }
+}
+
+function register() {
+
+    let fname = document.getElementById("fname").value.trim();
+    let lname = document.getElementById("lname").value.trim();
+    let dob = document.getElementById("dob").value;
+    let email = document.getElementById("emailPhone").value.trim();
+    let pwd = document.getElementById("password").value.trim();
+    let err = document.getElementById("error");
+
+    err.textContent = "";
+
+    if (fname === "" || lname === "" || dob === "" || email === "" || pwd === "") {
+        err.textContent = "All fields are required";
+        return;
+    }
+
+    let birthDate = new Date(dob);
+    let today = new Date();
+    let age = today.getFullYear() - birthDate.getFullYear();
+    let monthDiff = today.getMonth() - birthDate.getMonth();
+
+    if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+        age--;
+    }
+
+    if (age < 17) {
+        err.textContent = "You must be at least 17 years old";
+        return;
+    }
+
+    let emailRegex = /^[a-zA-Z0-9._%+-]+@anurag\.ac\.in$/;
+    if (!emailRegex.test(email)) {
+        err.textContent = "Use official email (@anurag.ac.in)";
+        return;
+    }
+
+    let passwordRegex = /^[a-zA-Z0-9@]{8,}$/;
+    if (!passwordRegex.test(pwd)) {
+        err.textContent = "Password must be at least 8 characters long and contain only letters, digits, and '@'";
+        return;
+    }
+
+    fetch('register.php', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+        },
+        body: new URLSearchParams({
+            fname: fname,
+            lname: lname,
+            dob: dob,
+            email: email,
+            password: pwd
+        })
+    })
+    .then(response => response.text())
+    .then(data => {
+        if (data === "success") {
+            alert("✅ Registration Successful!");
+            window.location.href = "login.html";
+        } else {
+            err.textContent = data;
+        }
+    })
+    .catch(() => {
+        err.textContent = "Server error";
+    });
+}
+</script>
+
+</body>
+</html>
